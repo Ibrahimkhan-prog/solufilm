@@ -1,10 +1,9 @@
-import { defineField, defineType } from "sanity";
+﻿import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "siteWideSettings",
   title: "Site-wide Settings",
   type: "document",
-  __experimental_actions: ["update", "publish"],
   fieldsets: [
     { name: "contact", title: "Contact info (used across header, footer, quote page, and buttons everywhere)" },
     { name: "footer", title: "Footer" },
@@ -24,3 +23,4 @@ export default defineType({
     defineField({ name: "footerDescription", title: "Footer description text", type: "text", rows: 3, fieldset: "footer" }),
   ],
 });
+

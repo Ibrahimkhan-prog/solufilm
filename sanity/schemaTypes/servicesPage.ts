@@ -1,10 +1,9 @@
-import { defineField, defineType } from "sanity";
+﻿import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "servicesPage",
   title: "Services Page",
   type: "document",
-  __experimental_actions: ["update", "publish"],
   fieldsets: [
     { name: "intro", title: "Page intro" },
     { name: "whereWeInstall", title: "\"Where we install\" cards" },
@@ -36,3 +35,4 @@ export default defineType({
     defineField({ name: "metaDescription", title: "Search engine description", type: "text", rows: 2, fieldset: "seo" }),
   ],
 });
+
