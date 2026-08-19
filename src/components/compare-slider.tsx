@@ -65,7 +65,7 @@ export default function CompareSlider({
   return (
     <div
       ref={trackRef}
-      className={`relative ${aspect} w-full select-none overflow-hidden touch-none cursor-ew-resize ${
+      className={`relative ${aspect} w-full select-none overflow-hidden touch-pan-y cursor-ew-resize ${
         framed
           ? "rounded-2xl border border-anthracite-line outline outline-1 outline-white/10 -outline-offset-1"
           : ""
@@ -138,3 +138,4 @@ export default function CompareSlider({
     </div>
   );
 }
+
