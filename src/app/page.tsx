@@ -85,7 +85,7 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="grain-overlay relative h-[58vh] min-h-[480px] sm:h-[82vh] sm:min-h-[640px] w-full overflow-hidden">
+      <section className="grain-overlay relative sm:h-[82vh] sm:min-h-[640px] w-full overflow-hidden">
         <Image
           src={heroImageUrl}
           alt="Sunlight streaming through glass"
@@ -103,7 +103,7 @@ export default async function Home() {
           aria-hidden
         />
 
-        <div className="relative z-10 flex h-full items-center sm:items-end">
+        <div className="relative z-10 flex sm:h-full items-center sm:items-end py-14 sm:py-0">
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 sm:pb-10 lg:pb-14">
             <div className="max-w-4xl">
               <p className="text-xs font-medium text-navy-bright tracking-[0.15em] uppercase">
@@ -252,5 +252,6 @@ export default async function Home() {
     </>
   );
 }
+
 
 
