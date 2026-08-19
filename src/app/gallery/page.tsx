@@ -104,10 +104,7 @@ export default async function GalleryPage() {
                 <div className="card-surface rounded-2xl overflow-hidden">
                   <CompareSlider before={<GlarePanel />} after={<TintPanel />} initial={30 + n * 8} />
                 </div>
-                <p className="mt-2 text-xs text-silver/70 text-center">
-                  Placeholder - real photo coming soon
-                </p>
-              </Reveal>
+</Reveal>
             ))}
           </div>
         )}
