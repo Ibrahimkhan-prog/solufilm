@@ -139,7 +139,7 @@ export default async function GalleryPage() {
             {MORE_PHOTOS.map((tile, i) => (
               <Reveal key={i} delay={(i % 4) * 60} className="mb-4 break-inside-avoid">
                 <div className="card-surface rounded-2xl overflow-hidden">
-                  <GalleryTile variant={tile.variant} aspect={tile.aspect} />
+                  <GalleryTile variant={tile.variant} aspect={tile.aspect} index={i} />
                 </div>
               </Reveal>
             ))}
