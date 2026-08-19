@@ -1,0 +1,250 @@
+import { createClient, type SanityClient } from "next-sanity";
+import imageUrlBuilder from "@sanity/image-url";
+import type { Image } from "sanity";
+import { projectId, dataset, apiVersion } from "../../sanity/env";
+
+export const client: SanityClient = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: false,
+});
+
+const builder = imageUrlBuilder(client);
+export function urlFor(source: Image) {
+  return builder.image(source);
+}
+
+export type BeforeAfterPair = {
+  _id: string;
+  caption?: string;
+  beforeImage?: Image;
+  afterImage?: Image;
+  order?: number;
+  date?: string;
+};
+
+export async function getBeforeAfterPairs(): Promise<BeforeAfterPair[]> {
+  try {
+    return await client.fetch(
+      `*[_type == "beforeAfterPair"] | order(coalesce(order, 999) asc, date desc){
+        _id, caption, beforeImage, afterImage, order, date
+      }`
+    );
+  } catch {
+    return [];
+  }
+}
+
+export type BlogPost = {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  excerpt?: string;
+  body?: unknown;
+  publishedDate: string;
+};
+
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  try {
+    return await client.fetch(
+      `*[_type == "blogPost"] | order(publishedDate desc){
+        _id, title, slug, excerpt, body, publishedDate
+      }`
+    );
+  } catch {
+    return [];
+  }
+}
+
+export type FaqItem = {
+  _id: string;
+  question: string;
+  answer: string;
+  order?: number;
+};
+
+export async function getFaqItems(): Promise<FaqItem[]> {
+  try {
+    return await client.fetch(
+      `*[_type == "faqItem"] | order(coalesce(order, 999) asc){
+        _id, question, answer, order
+      }`
+    );
+  } catch {
+    return [];
+  }
+}
+
+export type SiteSettings = {
+  heroHeadline?: string;
+  heroSubheadline?: string;
+  heroImage?: Image;
+  whoWeAreHeading?: string;
+  whoWeAreBody?: string;
+  whoWeAreImage?: Image;
+  ctaHeading?: string;
+  ctaBody?: string;
+  residentialTitle?: string;
+  residentialDescription?: string;
+  commercialTitle?: string;
+  commercialDescription?: string;
+  decorativeTitle?: string;
+  decorativeDescription?: string;
+  customTitle?: string;
+  customDescription?: string;
+  footerBadge1Text?: string;
+  footerBadge2Text?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getSiteSettings(): Promise<SiteSettings | null> {
+  try {
+    return await client.fetch(`*[_type == "siteSettings"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type ServicesPage = {
+  introHeading?: string;
+  introBody?: string;
+  heroImage?: Image;
+  residentialWindowsTitle?: string;
+  residentialWindowsBody?: string;
+  patioDoorsTitle?: string;
+  patioDoorsBody?: string;
+  commercialStorefrontsTitle?: string;
+  commercialStorefrontsBody?: string;
+  heatReductionTitle?: string;
+  heatReductionBody?: string;
+  uvProtectionTitle?: string;
+  uvProtectionBody?: string;
+  privacyTitle?: string;
+  privacyBody?: string;
+  aestheticsTitle?: string;
+  aestheticsBody?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getServicesPage(): Promise<ServicesPage | null> {
+  try {
+    return await client.fetch(`*[_type == "servicesPage"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type Milestone = {
+  year?: string;
+  title?: string;
+  description?: string;
+};
+
+export type TeamMember = {
+  name?: string;
+  role?: string;
+  photo?: Image;
+};
+
+export type AboutPage = {
+  heading?: string;
+  bodyText?: string;
+  image?: Image;
+  milestonesHeading?: string;
+  milestones?: Milestone[];
+  teamHeading?: string;
+  teamMembers?: TeamMember[];
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getAboutPage(): Promise<AboutPage | null> {
+  try {
+    return await client.fetch(`*[_type == "aboutPage"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type ContactPage = {
+  heading?: string;
+  introText?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getContactPage(): Promise<ContactPage | null> {
+  try {
+    return await client.fetch(`*[_type == "contactPage"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type GalleryPage = {
+  heading?: string;
+  introText?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getGalleryPage(): Promise<GalleryPage | null> {
+  try {
+    return await client.fetch(`*[_type == "galleryPage"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type BlogPage = {
+  emptyStateHeading?: string;
+  emptyStateBody?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getBlogPage(): Promise<BlogPage | null> {
+  try {
+    return await client.fetch(`*[_type == "blogPage"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type QuotePage = {
+  eyebrow?: string;
+  heading?: string;
+  introText?: string;
+  sidebarHeading?: string;
+  sidebarBody?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+};
+
+export async function getQuotePage(): Promise<QuotePage | null> {
+  try {
+    return await client.fetch(`*[_type == "quotePage"][0]`);
+  } catch {
+    return null;
+  }
+}
+
+export type SiteWideSettings = {
+  phoneDisplay?: string;
+  phoneTel?: string;
+  quoteEmail?: string;
+  serviceAreas?: string[];
+  footerDescription?: string;
+};
+
+export async function getSiteWideSettings(): Promise<SiteWideSettings | null> {
+  try {
+    return await client.fetch(`*[_type == "siteWideSettings"][0]`);
+  } catch {
+    return null;
+  }
+}
+
