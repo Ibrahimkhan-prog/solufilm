@@ -21,6 +21,33 @@ export default defineType({
       fieldset: "contact",
     }),
     defineField({ name: "footerDescription", title: "Footer description text", type: "text", rows: 3, fieldset: "footer" }),
+    defineField({
+      name: "navServicesLabel",
+      title: "Nav label: Services link",
+      description: "Links to /services — only the label text is editable, not the destination.",
+      type: "string",
+      fieldset: "footer",
+    }),
+    defineField({
+      name: "navGalleryLabel",
+      title: "Nav label: Gallery link",
+      type: "string",
+      fieldset: "footer",
+    }),
+    defineField({
+      name: "navBlogLabel",
+      title: "Nav label: Blog link",
+      type: "string",
+      fieldset: "footer",
+    }),
+    defineField({
+      name: "navAboutLabel",
+      title: "Nav label: About link",
+      type: "string",
+      fieldset: "footer",
+    }),
+  ],
+});
   ],
 });
 

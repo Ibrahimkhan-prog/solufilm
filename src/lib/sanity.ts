@@ -238,6 +238,16 @@ export type SiteWideSettings = {
   quoteEmail?: string;
   serviceAreas?: string[];
   footerDescription?: string;
+  navServicesLabel?: string;
+  navGalleryLabel?: string;
+  navBlogLabel?: string;
+  navAboutLabel?: string;
+};
+  phoneDisplay?: string;
+  phoneTel?: string;
+  quoteEmail?: string;
+  serviceAreas?: string[];
+  footerDescription?: string;
 };
 
 export async function getSiteWideSettings(): Promise<SiteWideSettings | null> {

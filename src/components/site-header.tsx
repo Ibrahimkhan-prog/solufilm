@@ -5,18 +5,19 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { CallButton, QuoteButton } from "./contact-buttons";
 import LogoMark from "./logo-mark";
+import type { SiteWideSettings } from "@/lib/sanity";
 
-const NAV_LINKS = [
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
-];
-
-export default function SiteHeader() {
+export default function SiteHeader({ siteWide }: { siteWide: SiteWideSettings | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => !href.includes("#") && pathname === href;
+
+  const NAV_LINKS = [
+    { href: "/services", label: siteWide?.navServicesLabel || "Services" },
+    { href: "/gallery", label: siteWide?.navGalleryLabel || "Gallery" },
+    { href: "/blog", label: siteWide?.navBlogLabel || "Blog" },
+    { href: "/about", label: siteWide?.navAboutLabel || "About" },
+  ];
 
   const navLinkClass = (href: string) => {
     const active = isActive(href);
@@ -57,7 +58,7 @@ export default function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-3 pl-2">
-            <CallButton />
+            <CallButton phoneTel={siteWide?.phoneTel} />
             <QuoteButton className="whitespace-nowrap" />
           </div>
         </div>
@@ -98,7 +99,7 @@ export default function SiteHeader() {
             })}
           </nav>
           <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-4">
-            <CallButton className="w-full sm:flex-1" />
+            <CallButton className="w-full sm:flex-1" phoneTel={siteWide?.phoneTel} />
             <QuoteButton className="w-full sm:flex-1" />
           </div>
         </div>
@@ -106,4 +107,3 @@ export default function SiteHeader() {
     </header>
   );
 }
-

@@ -10,6 +10,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import MobileCtaBar from "@/components/mobile-cta-bar";
 import SmoothScroll from "@/components/smooth-scroll";
+import { getSiteWideSettings } from "@/lib/sanity";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -40,12 +41,14 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Solufilm Inc | Window Film Installation — Montréal, Laval, Laurentides",
+  title: "Solufilm Inc | Window Film Installation - Montreal, Laval, Laurentides",
   description:
-    "Heat-reducing, UV-blocking window film installed for homes and businesses across Rive Nord, Rive Sud, Montréal, Laval and the Laurentides. Request a quote today.",
+    "Heat-reducing, UV-blocking window film installed for homes and businesses across Rive Nord, Rive Sud, Montreal, Laval and the Laurentides. Request a quote today.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const siteWide = await getSiteWideSettings();
+
   return (
     <html
       lang="en"
@@ -53,10 +56,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-anthracite text-off-white">
         <SmoothScroll />
-        <SiteHeader />
+        <SiteHeader siteWide={siteWide} />
         <main className="flex-1 pb-16 lg:pb-0">{children}</main>
         <SiteFooter />
-        <MobileCtaBar />
+        <MobileCtaBar phoneTel={siteWide?.phoneTel} />
       </body>
     </html>
   );
