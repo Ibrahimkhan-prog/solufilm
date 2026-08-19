@@ -102,7 +102,7 @@ export default async function GalleryPage() {
             {FALLBACK_PAIRS.map((n, i) => (
               <Reveal key={n} delay={(i % 3) * 80}>
                 <div className="card-surface rounded-2xl overflow-hidden">
-                  <CompareSlider before={<GlarePanel />} after={<TintPanel />} initial={30 + n * 8} />
+                  <CompareSlider before={<GlarePanel index={i} />} after={<TintPanel index={i} />} initial={30 + n * 8} />
                 </div>
 </Reveal>
             ))}
