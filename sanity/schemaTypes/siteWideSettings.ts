@@ -1,4 +1,4 @@
-﻿import { defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
 export default defineType({
   name: "siteWideSettings",
@@ -24,7 +24,7 @@ export default defineType({
     defineField({
       name: "navServicesLabel",
       title: "Nav label: Services link",
-      description: "Links to /services — only the label text is editable, not the destination.",
+      description: "Links to /services - only the label text is editable, not the destination.",
       type: "string",
       fieldset: "footer",
     }),
@@ -48,6 +48,3 @@ export default defineType({
     }),
   ],
 });
-  ],
-});
-

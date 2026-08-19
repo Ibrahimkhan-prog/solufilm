@@ -243,12 +243,6 @@ export type SiteWideSettings = {
   navBlogLabel?: string;
   navAboutLabel?: string;
 };
-  phoneDisplay?: string;
-  phoneTel?: string;
-  quoteEmail?: string;
-  serviceAreas?: string[];
-  footerDescription?: string;
-};
 
 export async function getSiteWideSettings(): Promise<SiteWideSettings | null> {
   try {
@@ -257,4 +251,3 @@ export async function getSiteWideSettings(): Promise<SiteWideSettings | null> {
     return null;
   }
 }
-
