@@ -103,7 +103,7 @@ export default async function Home() {
           aria-hidden
         />
 
-        <div className="relative z-10 flex sm:h-full items-center sm:items-end py-14 sm:py-0">
+        <div className="relative z-10 flex sm:h-full items-center sm:items-end pt-14 pb-6 sm:py-0">
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 sm:pb-10 lg:pb-14">
             <div className="max-w-4xl">
               <p className="text-xs font-medium text-navy-bright tracking-[0.15em] uppercase">
@@ -252,6 +252,7 @@ export default async function Home() {
     </>
   );
 }
+
 
 
 
