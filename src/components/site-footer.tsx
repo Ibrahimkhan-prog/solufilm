@@ -20,8 +20,8 @@ export default async function SiteFooter() {
 
   return (
     <footer className="border-t border-anthracite-line bg-anthracite-raised pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 lg:py-14 grid gap-6 sm:gap-10 grid-cols-2 lg:grid-cols-4">
+        <div className="col-span-2 lg:col-span-1">
           <span className="inline-flex items-center gap-2">
             <LogoMark size={22} />
             <span className="font-display text-lg font-semibold text-off-white">
@@ -33,10 +33,10 @@ export default async function SiteFooter() {
           </p>
         </div>
         <div>
-          <h3 className="text-sm font-medium text-off-white mb-3">
+          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">
             Service areas
           </h3>
-          <ul className="space-y-2 text-sm text-silver">
+          <ul className="space-y-1.5 lg:space-y-2 text-sm text-silver">
             {areas.map((area) => (
               <li key={area} className="flex items-center gap-2">
                 <MapPin size={14} strokeWidth={1.5} className="text-navy-bright shrink-0" aria-hidden />
@@ -46,8 +46,8 @@ export default async function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-medium text-off-white mb-3">Contact</h3>
-          <ul className="space-y-2 text-sm text-silver">
+          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">Contact</h3>
+          <ul className="space-y-1.5 lg:space-y-2 text-sm text-silver">
             <li>
               <DisplayPhone phoneDisplay={siteWide?.phoneDisplay} phoneTel={siteWide?.phoneTel} />
             </li>
@@ -60,8 +60,8 @@ export default async function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-medium text-off-white mb-3">Site</h3>
-          <ul className="space-y-2 text-sm text-silver">
+          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">Site</h3>
+          <ul className="space-y-1.5 lg:space-y-2 text-sm text-silver">
             <li><Link href="/" className="hover:text-off-white transition-colors">Home</Link></li>
             <li><Link href="/services" className="hover:text-off-white transition-colors">Services</Link></li>
             <li><Link href="/gallery" className="hover:text-off-white transition-colors">Gallery</Link></li>
@@ -74,24 +74,25 @@ export default async function SiteFooter() {
       </div>
 
       <div className="border-t border-anthracite-line">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <span className="inline-flex items-center gap-2 text-sm text-silver">
-            <ShieldCheck size={16} strokeWidth={1.5} className="text-navy-bright shrink-0" aria-hidden />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 lg:py-6 flex flex-wrap items-center gap-x-6 gap-y-1.5 lg:gap-x-8 lg:gap-y-3">
+          <span className="inline-flex items-center gap-2 text-xs lg:text-sm text-silver">
+            <ShieldCheck size={14} strokeWidth={1.5} className="text-navy-bright shrink-0 lg:hidden" aria-hidden />
+            <ShieldCheck size={16} strokeWidth={1.5} className="text-navy-bright shrink-0 hidden lg:block" aria-hidden />
             {badge1}
           </span>
-          <span className="inline-flex items-center gap-2 text-sm text-silver">
-            <CalendarCheck size={16} strokeWidth={1.5} className="text-navy-bright shrink-0" aria-hidden />
+          <span className="inline-flex items-center gap-2 text-xs lg:text-sm text-silver">
+            <CalendarCheck size={14} strokeWidth={1.5} className="text-navy-bright shrink-0 lg:hidden" aria-hidden />
+            <CalendarCheck size={16} strokeWidth={1.5} className="text-navy-bright shrink-0 hidden lg:block" aria-hidden />
             {badge2}
           </span>
         </div>
       </div>
 
       <div className="border-t border-anthracite-line">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-5 text-xs text-silver/70">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 lg:py-5 text-xs text-silver/70">
           &copy; {new Date().getFullYear()} Solufilm Inc. All rights reserved.
         </div>
       </div>
     </footer>
   );
 }
-
