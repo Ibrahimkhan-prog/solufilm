@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-anthracite text-off-white">
         <SmoothScroll />
         <SiteHeader siteWide={siteWide} />
-        <main className="flex-1 pb-16 lg:pb-0">{children}</main>
+        <main className="flex-1">{children}</main>
         <SiteFooter />
         <MobileCtaBar phoneTel={siteWide?.phoneTel} />
       </body>

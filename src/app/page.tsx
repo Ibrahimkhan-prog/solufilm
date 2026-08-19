@@ -85,7 +85,7 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="grain-overlay relative h-[70vh] min-h-[500px] sm:h-[82vh] sm:min-h-[640px] w-full overflow-hidden">
+      <section className="grain-overlay relative h-[58vh] min-h-[480px] sm:h-[82vh] sm:min-h-[640px] w-full overflow-hidden">
         <Image
           src={heroImageUrl}
           alt="Sunlight streaming through glass"
@@ -252,4 +252,5 @@ export default async function Home() {
     </>
   );
 }
+
 
