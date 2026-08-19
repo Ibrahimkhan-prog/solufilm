@@ -8,9 +8,7 @@ export default function StatsRow({ className = "" }: { className?: string }) {
         <StatCounter end={100} suffix="%" label="Satisfaction goal" />
         <StatCounter end={5} label="Year warranty*" />
       </div>
-      <p className="mt-2 text-center text-[11px] text-silver/50">
-        *Placeholder figures — updated with real installation data as jobs are completed.
-      </p>
     </div>
   );
 }
+

@@ -16,9 +16,6 @@ export default function PhotoPanel({
         className="absolute inset-0 bg-gradient-to-t from-anthracite/70 via-anthracite/10 to-transparent"
         aria-hidden
       />
-      <span className="absolute bottom-3 left-3 rounded-full bg-anthracite/70 backdrop-blur px-2.5 py-1 text-[10px] font-medium text-silver/80">
-        Placeholder photo
-      </span>
     </div>
   );
 }

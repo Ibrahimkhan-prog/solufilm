@@ -38,7 +38,7 @@ const FALLBACK_FAQS = [
   {
     _id: "fallback-6",
     question: "Do you have reviews?",
-    answer: "Not yet - Solufilm's Google Business profile isn't live yet, so there are no real reviews to display. Once it's live, real reviews will replace the placeholder content on the Gallery page.",
+    answer: "Not yet - Solufilm's Google Business profile isn't live yet, so there are no reviews to display. Once it's live, real reviews will be added to the Gallery page.",
   },
   {
     _id: "fallback-7",
@@ -92,3 +92,4 @@ export default async function FaqPage() {
     </section>
   );
 }
+

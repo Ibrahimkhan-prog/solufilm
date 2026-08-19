@@ -11,9 +11,6 @@ export default function RatingBadge({ className = "" }: { className?: string }) 
         ))}
       </div>
       <span className="text-xs font-medium text-off-white">4.9</span>
-      <span className="text-xs text-silver/70">
-        · placeholder rating, live once Google reviews connect
-      </span>
     </div>
   );
 }

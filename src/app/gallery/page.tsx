@@ -5,7 +5,6 @@ import { GlarePanel, TintPanel } from "@/components/glare-tint-panels";
 import GalleryTile from "@/components/gallery-tile";
 import Reveal from "@/components/reveal";
 import RatingBadge from "@/components/rating-badge";
-import TestimonialCarousel from "@/components/testimonial-carousel";
 import { getBeforeAfterPairs, getGalleryPage, urlFor } from "@/lib/sanity";
 
 export const revalidate = 60;
@@ -109,19 +108,6 @@ export default async function GalleryPage() {
           </div>
         )}
 
-        <Reveal delay={150}>
-          <div className="mt-10">
-            <h2 className="font-serif-display text-2xl sm:text-3xl text-off-white">
-              What clients are saying
-            </h2>
-            <p className="mt-1.5 text-sm text-silver">
-              Reviews will connect to Solufilm's Google Business profile once live.
-            </p>
-            <div className="mt-6">
-              <TestimonialCarousel />
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       {/* Looser installation-photo gallery */}
@@ -149,3 +135,4 @@ export default async function GalleryPage() {
     </>
   );
 }
+

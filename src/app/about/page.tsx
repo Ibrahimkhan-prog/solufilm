@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { QuoteButton } from "@/components/contact-buttons";
 import Reveal from "@/components/reveal";
 import StatsRow from "@/components/stats-row";
-import TestimonialCarousel from "@/components/testimonial-carousel";
 import PhotoPanel from "@/components/photo-panel";
 import AboutTimeline from "@/components/about-timeline";
 import AboutTeam from "@/components/about-team";
@@ -86,18 +85,7 @@ export default async function AboutPage() {
 
       <AboutTeam heading={page?.teamHeading} members={page?.teamMembers} />
 
-      <section className="border-t border-anthracite-line bg-anthracite-raised">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 lg:py-16">
-          <Reveal>
-            <h2 className="text-3xl font-bold tracking-tight text-off-white">
-              What clients say
-            </h2>
-          </Reveal>
-          <div className="mt-8">
-            <TestimonialCarousel />
-          </div>
-        </div>
-      </section>
     </>
   );
 }
+
