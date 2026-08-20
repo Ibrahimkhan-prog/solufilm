@@ -12,12 +12,17 @@ import { dictionary } from "@/i18n/dictionary";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
   const settings = await getSiteSettings();
   return {
-    title: settings?.metaTitle || "Solufilm | Window Film Installation",
+    title: settings?.metaTitle?.[locale as Locale] || "Solufilm | Window Film Installation",
     description:
-      settings?.metaDescription ||
+      settings?.metaDescription?.[locale as Locale] ||
       "Heat-reducing, UV-blocking window film for homes and businesses across the greater Montreal area.",
   };
 }
@@ -32,59 +37,59 @@ export default async function Home({
   const settings = await getSiteSettings();
   const siteWide = await getSiteWideSettings();
 
-  const heroHeadline = settings?.heroHeadline || "Welcome to Solufilm.";
+  const heroHeadline = settings?.heroHeadline?.[locale as Locale] || "Welcome to Solufilm.";
   const heroSubheadline =
-    settings?.heroSubheadline ||
+    settings?.heroSubheadline?.[locale as Locale] ||
     "Heat-reducing, UV-blocking window film for homes and businesses, less glare, more privacy, furniture that doesn't fade. No windows replaced.";
   const heroImageUrl = settings?.heroImage
     ? urlFor(settings.heroImage).width(1920).url()
     : "/images/hero-placeholder.jpg";
 
   const whoWeAreHeadingLines = (
-    settings?.whoWeAreHeading || "A film for every window,\nnot one film for every job."
+    settings?.whoWeAreHeading?.[locale as Locale] || "A film for every window,\nnot one film for every job."
   ).split("\n");
   const whoWeAreBody =
-    settings?.whoWeAreBody ||
+    settings?.whoWeAreBody?.[locale as Locale] ||
     "Solufilm measures every window on site and recommends the right film for its size, orientation and exposure, patio doors, bay windows, storefronts and standard residential glass are all handled differently. No single film applied everywhere.";
   const whoWeAreImageUrl = settings?.whoWeAreImage
     ? urlFor(settings.whoWeAreImage).width(1000).url()
     : "/images/who-we-are-placeholder.jpg";
 
-  const ctaHeading = settings?.ctaHeading || "See our installations by region.";
+  const ctaHeading = settings?.ctaHeading?.[locale as Locale] || "See our installations by region.";
   const ctaBody =
-    settings?.ctaBody ||
+    settings?.ctaBody?.[locale as Locale] ||
     "Browse recent work across Rive-Nord, Rive-Sud, Montreal, Laval and the Laurentides, filtered by residential, commercial and decorative film.";
 
   const SERVICES = [
     {
       label: "Residential",
-      title: settings?.residentialTitle || "Homes & condos",
+      title: settings?.residentialTitle?.[locale as Locale] || "Homes & condos",
       body:
-        settings?.residentialDescription ||
+        settings?.residentialDescription?.[locale as Locale] ||
         "Cuts glare and heat in living spaces, kitchens and sunrooms, while protecting furniture from UV fading.",
       image: "/images/services/residential-placeholder.jpg",
     },
     {
       label: "Commercial",
-      title: settings?.commercialTitle || "Storefronts & offices",
+      title: settings?.commercialTitle?.[locale as Locale] || "Storefronts & offices",
       body:
-        settings?.commercialDescription ||
+        settings?.commercialDescription?.[locale as Locale] ||
         "Reduces cooling costs and glare in offices and storefronts, with a uniform exterior look across a building.",
       image: "/images/services/commercial-placeholder.jpg",
     },
     {
       label: "Decorative",
-      title: settings?.decorativeTitle || "Mirror & frosted film",
+      title: settings?.decorativeTitle?.[locale as Locale] || "Mirror & frosted film",
       body:
-        settings?.decorativeDescription ||
+        settings?.decorativeDescription?.[locale as Locale] ||
         "Reflective or frosted finish for ground-floor and street-facing glass, privacy without losing natural light.",
       image: "/images/services/decorative-placeholder.jpg",
     },
     {
       label: "Custom",
-      title: settings?.customTitle || "Large-format & custom",
+      title: settings?.customTitle?.[locale as Locale] || "Large-format & custom",
       body:
-        settings?.customDescription ||
+        settings?.customDescription?.[locale as Locale] ||
         "Bay windows, curved glass and non-standard sizes, measured and cut on a per-window basis.",
       image: "/images/services/custom-placeholder.jpg",
     },

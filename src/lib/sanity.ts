@@ -76,27 +76,32 @@ export async function getFaqItems(): Promise<FaqItem[]> {
   }
 }
 
+export type LocaleField = {
+  fr?: string;
+  en?: string;
+};
+
 export type SiteSettings = {
-  heroHeadline?: string;
-  heroSubheadline?: string;
+  heroHeadline?: LocaleField;
+  heroSubheadline?: LocaleField;
   heroImage?: Image;
-  whoWeAreHeading?: string;
-  whoWeAreBody?: string;
+  whoWeAreHeading?: LocaleField;
+  whoWeAreBody?: LocaleField;
   whoWeAreImage?: Image;
-  ctaHeading?: string;
-  ctaBody?: string;
-  residentialTitle?: string;
-  residentialDescription?: string;
-  commercialTitle?: string;
-  commercialDescription?: string;
-  decorativeTitle?: string;
-  decorativeDescription?: string;
-  customTitle?: string;
-  customDescription?: string;
-  footerBadge1Text?: string;
-  footerBadge2Text?: string;
-  metaTitle?: string;
-  metaDescription?: string;
+  ctaHeading?: LocaleField;
+  ctaBody?: LocaleField;
+  residentialTitle?: LocaleField;
+  residentialDescription?: LocaleField;
+  commercialTitle?: LocaleField;
+  commercialDescription?: LocaleField;
+  decorativeTitle?: LocaleField;
+  decorativeDescription?: LocaleField;
+  customTitle?: LocaleField;
+  customDescription?: LocaleField;
+  footerBadge1Text?: LocaleField;
+  footerBadge2Text?: LocaleField;
+  metaTitle?: LocaleField;
+  metaDescription?: LocaleField;
 };
 
 export async function getSiteSettings(): Promise<SiteSettings | null> {

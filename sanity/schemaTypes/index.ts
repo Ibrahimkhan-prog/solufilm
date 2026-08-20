@@ -1,3 +1,5 @@
+import localeString from "./localeString";
+import localeText from "./localeText";
 import siteSettings from "./siteSettings";
 import servicesPage from "./servicesPage";
 import aboutPage from "./aboutPage";
@@ -11,6 +13,8 @@ import blogPost from "./blogPost";
 import faqItem from "./faqItem";
 
 export const schemaTypes = [
+  localeString,
+  localeText,
   siteSettings,
   servicesPage,
   aboutPage,
