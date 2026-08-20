@@ -18,7 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ServicesPage() {
+export default async function ServicesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const page = await getServicesPage();
 
   const introHeading = page?.introHeading || "Window film, matched to your windows";

@@ -17,7 +17,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const dict = dictionary[locale as Locale];
   const page = await getContactPage();
   const siteWide = await getSiteWideSettings();
 

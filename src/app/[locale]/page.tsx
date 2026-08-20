@@ -22,7 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const dict = dictionary[locale as Locale];
   const settings = await getSiteSettings();
   const siteWide = await getSiteWideSettings();
 

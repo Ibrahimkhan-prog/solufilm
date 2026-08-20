@@ -26,7 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AboutPage() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const page = await getAboutPage();
 
   const heading = page?.heading || "Local window film installation, done properly";

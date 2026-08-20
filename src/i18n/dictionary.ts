@@ -2,7 +2,43 @@ export const locales = ["fr", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "fr";
 
-export const dictionary = {
+// A structural type built from `string` fields, not the FR object's own
+// literal string values. Deriving Dictionary as `typeof dictionary.fr`
+// would make TypeScript require the EN dictionary to contain the exact
+// French strings (since `as const` narrows each value to its literal
+// type), which is exactly what broke the build — "Gallery" isn't
+// assignable to the literal type "Galerie". This shape only requires
+// both dictionaries to have matching keys and string values.
+export type Dictionary = {
+  nav: {
+    services: string;
+    gallery: string;
+    blog: string;
+    about: string;
+  };
+  call: string;
+  text: string;
+  quote: string;
+  langSwitchLabel: string;
+  footer: {
+    serviceAreas: string;
+    contact: string;
+    site: string;
+    home: string;
+    services: string;
+    gallery: string;
+    getQuote: string;
+    faq: string;
+    blog: string;
+    contactLink: string;
+    description: string;
+    badge1: string;
+    badge2: string;
+    copyright: string;
+  };
+};
+
+export const dictionary: Record<Locale, Dictionary> = {
   fr: {
     nav: {
       services: "Services",
@@ -61,6 +97,4 @@ export const dictionary = {
       copyright: "All rights reserved.",
     },
   },
-} as const;
-
-export type Dictionary = typeof dictionary.fr;
+};
