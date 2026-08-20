@@ -121,9 +121,9 @@ export default async function GalleryPage() {
               A closer look at the work - updated as new jobs wrap up.
             </p>
           </Reveal>
-          <div className="mt-8 columns-2 md:columns-3 gap-4">
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
             {MORE_PHOTOS.map((tile, i) => (
-              <Reveal key={i} delay={(i % 4) * 60} className="mb-4 break-inside-avoid">
+              <Reveal key={i} delay={(i % 4) * 60}>
                 <div className="card-surface rounded-2xl overflow-hidden">
                   <GalleryTile variant={tile.variant} aspect={tile.aspect} index={i} />
                 </div>
