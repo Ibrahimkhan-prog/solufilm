@@ -7,6 +7,8 @@ import TrustBar from "@/components/trust-bar";
 import Reveal from "@/components/reveal";
 import RatingBadge from "@/components/rating-badge";
 import { getSiteSettings, getSiteWideSettings, urlFor } from "@/lib/sanity";
+import type { Locale } from "@/i18n/config";
+import { dictionary } from "@/i18n/dictionary";
 
 export const revalidate = 60;
 
@@ -121,11 +123,11 @@ export default async function Home() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <QuoteButton />
-                <CallButton phoneTel={siteWide?.phoneTel} />
-                <TextButton phoneTel={siteWide?.phoneTel} />
+                <QuoteButton locale={locale as Locale} dict={dict} />
+                <CallButton phoneTel={siteWide?.phoneTel} dict={dict} />
+                <TextButton phoneTel={siteWide?.phoneTel} dict={dict} />
                 <Link
-                  href="/gallery"
+                  href={`/${locale}/gallery`}
                   className="inline-flex items-center gap-1.5 min-h-11 text-sm text-silver hover:text-off-white transition-colors"
                 >
                   See our work
@@ -169,7 +171,7 @@ export default async function Home() {
                 {whoWeAreBody}
               </p>
               <Link
-                href="/about"
+                href={`/${locale}/about`}
                 className="mt-6 inline-flex items-center gap-1.5 text-navy-bright hover:text-off-white transition-colors"
               >
                 Learn more
@@ -191,7 +193,7 @@ export default async function Home() {
               {ctaBody}
             </p>
             <Link
-              href="/gallery"
+              href={`/${locale}/gallery`}
               className="mt-8 inline-flex items-center gap-2 min-h-11 rounded bg-off-white px-6 py-3 text-sm font-semibold text-anthracite hover:bg-off-white/90 transition-colors"
             >
               View gallery

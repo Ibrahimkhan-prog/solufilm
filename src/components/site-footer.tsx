@@ -4,19 +4,35 @@ import { SERVICE_AREAS, QUOTE_EMAIL } from "@/lib/site";
 import { DisplayPhone } from "./contact-buttons";
 import LogoMark from "./logo-mark";
 import { getSiteSettings, getSiteWideSettings } from "@/lib/sanity";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary";
 
-export default async function SiteFooter() {
+export default async function SiteFooter({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   const settings = await getSiteSettings();
   const siteWide = await getSiteWideSettings();
 
-  const badge1 = settings?.footerBadge1Text || "5-Year Installation Warranty";
-  const badge2 = settings?.footerBadge2Text || "Serving the region since 2024";
+  const badge1 = dict.footer.badge1;
+  const badge2 = dict.footer.badge2;
 
   const areas = siteWide?.serviceAreas?.length ? siteWide.serviceAreas : SERVICE_AREAS;
   const email = siteWide?.quoteEmail || QUOTE_EMAIL;
-  const description =
-    siteWide?.footerDescription ||
-    "Heat-reducing, UV-blocking window film for homes and businesses. Cooler rooms, protected furniture, more privacy, without losing your view.";
+  const description = dict.footer.description;
+
+  const SITE_LINKS = [
+    { href: `/${locale}`, label: dict.footer.home },
+    { href: `/${locale}/services`, label: dict.footer.services },
+    { href: `/${locale}/gallery`, label: dict.footer.gallery },
+    { href: `/${locale}/quote`, label: dict.footer.getQuote },
+    { href: `/${locale}/faq`, label: dict.footer.faq },
+    { href: `/${locale}/blog`, label: dict.footer.blog },
+    { href: `/${locale}/contact`, label: dict.footer.contactLink },
+  ];
 
   return (
     <footer className="border-t border-anthracite-line bg-anthracite-raised pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0">
@@ -34,7 +50,7 @@ export default async function SiteFooter() {
         </div>
         <div>
           <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">
-            Service areas
+            {dict.footer.serviceAreas}
           </h3>
           <ul className="space-y-1.5 lg:space-y-2 text-sm text-silver">
             {areas.map((area) => (
@@ -46,7 +62,7 @@ export default async function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">Contact</h3>
+          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">{dict.footer.contact}</h3>
           <ul className="space-y-1.5 lg:space-y-2 text-sm text-silver">
             <li>
               <DisplayPhone phoneDisplay={siteWide?.phoneDisplay} phoneTel={siteWide?.phoneTel} />
@@ -60,15 +76,15 @@ export default async function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">Site</h3>
+          <h3 className="text-sm font-medium text-off-white mb-2 lg:mb-3">{dict.footer.site}</h3>
           <ul className="space-y-1.5 lg:space-y-2 text-sm text-silver">
-            <li><Link href="/" className="hover:text-off-white transition-colors">Home</Link></li>
-            <li><Link href="/services" className="hover:text-off-white transition-colors">Services</Link></li>
-            <li><Link href="/gallery" className="hover:text-off-white transition-colors">Gallery</Link></li>
-            <li><Link href="/quote" className="hover:text-off-white transition-colors">Get a Quote</Link></li>
-            <li><Link href="/faq" className="hover:text-off-white transition-colors">FAQ</Link></li>
-            <li><Link href="/blog" className="hover:text-off-white transition-colors">Blog</Link></li>
-            <li><Link href="/contact" className="hover:text-off-white transition-colors">Contact</Link></li>
+            {SITE_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-off-white transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -90,7 +106,7 @@ export default async function SiteFooter() {
 
       <div className="border-t border-anthracite-line">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 lg:py-5 text-xs text-silver/70">
-          &copy; {new Date().getFullYear()} Solufilm Inc. All rights reserved.
+          &copy; {new Date().getFullYear()} Solufilm Inc. {dict.footer.copyright}
         </div>
       </div>
     </footer>

@@ -4,6 +4,8 @@ import { CallButton, TextButton, QuoteButton, DisplayPhone } from "@/components/
 import { QUOTE_EMAIL, SERVICE_AREAS } from "@/lib/site";
 import Reveal from "@/components/reveal";
 import { getContactPage, getSiteWideSettings } from "@/lib/sanity";
+import { dictionary } from "@/i18n/dictionary";
+import type { Locale } from "@/i18n/config";
 
 export const revalidate = 60;
 
@@ -39,9 +41,9 @@ export default async function ContactPage() {
           {introText}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <QuoteButton />
-          <CallButton phoneTel={siteWide?.phoneTel} />
-          <TextButton phoneTel={siteWide?.phoneTel} />
+          <QuoteButton locale={locale as Locale} dict={dict} />
+          <CallButton phoneTel={siteWide?.phoneTel} dict={dict} />
+          <TextButton phoneTel={siteWide?.phoneTel} dict={dict} />
         </div>
       </Reveal>
 

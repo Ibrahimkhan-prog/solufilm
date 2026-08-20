@@ -5,12 +5,15 @@ import {
   IBM_Plex_Mono,
   Cormorant_Garamond,
 } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import MobileCtaBar from "@/components/mobile-cta-bar";
 import SmoothScroll from "@/components/smooth-scroll";
 import { getSiteWideSettings } from "@/lib/sanity";
+import { locales, type Locale } from "@/i18n/config";
+import { dictionary } from "@/i18n/dictionary";
+import { notFound } from "next/navigation";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -40,26 +43,43 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
 export const metadata: Metadata = {
   title: "Solufilm Inc | Window Film Installation - Montreal, Laval, Laurentides",
   description:
     "Heat-reducing, UV-blocking window film installed for homes and businesses across Rive Nord, Rive Sud, Montreal, Laval and the Laurentides. Request a quote today.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (!locales.includes(locale as Locale)) {
+    notFound();
+  }
+
+  const dict = dictionary[locale as Locale];
   const siteWide = await getSiteWideSettings();
 
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`h-full ${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable} ${cormorant.variable}`}
     >
       <body className="min-h-full flex flex-col bg-anthracite text-off-white">
         <SmoothScroll />
-        <SiteHeader siteWide={siteWide} />
+        <SiteHeader siteWide={siteWide} locale={locale as Locale} dict={dict} />
         <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <MobileCtaBar phoneTel={siteWide?.phoneTel} />
+        <SiteFooter locale={locale as Locale} dict={dict} />
+        <MobileCtaBar phoneTel={siteWide?.phoneTel} locale={locale as Locale} dict={dict} />
       </body>
     </html>
   );

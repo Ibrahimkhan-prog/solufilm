@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sun, ShieldCheck, EyeOff, Sparkles } from "lucide-react";
 import { QuoteButton } from "@/components/contact-buttons";
+import type { Locale } from "@/i18n/config";
 import Reveal from "@/components/reveal";
 import PhotoPanel from "@/components/photo-panel";
 import { getServicesPage, urlFor } from "@/lib/sanity";
@@ -135,7 +136,7 @@ export default async function ServicesPage() {
           ))}
         </div>
         <div className="mt-10">
-          <QuoteButton />
+          <QuoteButton locale={locale as Locale} />
         </div>
       </section>
     </>

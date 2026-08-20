@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { QuoteButton } from "@/components/contact-buttons";
+import type { Locale } from "@/i18n/config";
 import Reveal from "@/components/reveal";
 import StatsRow from "@/components/stats-row";
 import PhotoPanel from "@/components/photo-panel";
@@ -63,7 +64,7 @@ export default async function AboutPage() {
 
         <Reveal delay={150}>
           <div className="relative z-10 mt-8">
-            <QuoteButton />
+            <QuoteButton locale={locale as Locale} />
           </div>
         </Reveal>
       </section>
