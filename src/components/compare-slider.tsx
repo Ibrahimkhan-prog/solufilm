@@ -41,9 +41,19 @@ export default function CompareSlider({
     setPos(Math.min(100, Math.max(0, pct)));
   }, []);
 
+  // Pointer capture, set on the initial touch/click, guarantees this
+  // element keeps receiving move events for that specific finger even
+  // during a fast swipe - without it, quick touch drags can momentarily
+  // fall behind or desync from the actual finger position on some
+  // mobile browsers.
+  function onPointerDown(e: React.PointerEvent) {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setFromClientX(e.clientX);
+  }
+
   // Pointer Events already unify mouse and touch: pointermove fires on
   // every mouse move regardless of button state (i.e. plain hovering),
-  // while on touch it only fires while a finger is down and moving â€”
+  // while on touch it only fires while a finger is down and moving,
   // touch has no hover concept. So one handler gives us "follow the
   // cursor" on desktop and "drag to reveal" on touch for free, with no
   // separate mouse/touch branches and no click-and-hold state to manage.
@@ -65,11 +75,12 @@ export default function CompareSlider({
   return (
     <div
       ref={trackRef}
-      className={`relative ${aspect} w-full select-none overflow-hidden touch-pan-y cursor-ew-resize ${
+      className={`relative ${aspect} w-full select-none overflow-hidden touch-none cursor-ew-resize ${
         framed
           ? "rounded-2xl border border-anthracite-line outline outline-1 outline-white/10 -outline-offset-1"
           : ""
       } ${className}`}
+      onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
@@ -117,7 +128,7 @@ export default function CompareSlider({
         aria-hidden
       />
 
-      {/* Handle â€” purely visual + the keyboard focus target. It doesn't
+      {/* Handle - purely visual + the keyboard focus target. It doesn't
           need to catch pointer events itself since the whole track
           already tracks the cursor; pointer-events-none here guarantees
           it can never block hover tracking at its own position. */}
@@ -138,4 +149,3 @@ export default function CompareSlider({
     </div>
   );
 }
-
