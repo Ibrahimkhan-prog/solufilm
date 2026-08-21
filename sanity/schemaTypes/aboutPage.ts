@@ -1,4 +1,4 @@
-﻿import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export default defineType({
   name: "aboutPage",
@@ -6,20 +6,19 @@ export default defineType({
   type: "document",
   fieldsets: [{ name: "seo", title: "SEO" }],
   fields: [
-    defineField({ name: "heading", title: "Heading", type: "string" }),
+    defineField({ name: "heading", title: "Heading", type: "localeString" }),
     defineField({
       name: "bodyText",
       title: "Body text",
       description: "Leave a blank line between paragraphs.",
-      type: "text",
-      rows: 8,
+      type: "localeText",
     }),
     defineField({ name: "image", title: "Photo", type: "image", options: { hotspot: true } }),
 
     defineField({
       name: "milestonesHeading",
       title: "Timeline heading",
-      type: "string",
+      type: "localeString",
       description: "e.g. 'Our journey' - shown above the timeline. Leave blank for default.",
     }),
     defineField({
@@ -46,7 +45,7 @@ export default defineType({
     defineField({
       name: "teamHeading",
       title: "Team section heading",
-      type: "string",
+      type: "localeString",
       description: "e.g. 'Meet the team'. Leave blank for default.",
     }),
     defineField({
@@ -70,8 +69,7 @@ export default defineType({
       ],
     }),
 
-    defineField({ name: "metaTitle", title: "Browser tab title", type: "string", fieldset: "seo" }),
-    defineField({ name: "metaDescription", title: "Search engine description", type: "text", rows: 2, fieldset: "seo" }),
+    defineField({ name: "metaTitle", title: "Browser tab title", type: "localeString", fieldset: "seo" }),
+    defineField({ name: "metaDescription", title: "Search engine description", type: "localeText", fieldset: "seo" }),
   ],
 });
-

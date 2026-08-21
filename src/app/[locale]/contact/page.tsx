@@ -9,11 +9,16 @@ import type { Locale } from "@/i18n/config";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
   const page = await getContactPage();
   return {
-    title: page?.metaTitle || "Contact | Solufilm",
-    description: page?.metaDescription || "Call, text, or request a quote from Solufilm window film installation.",
+    title: page?..[locale as Locale] || "Contact | Solufilm",
+    description: page?..[locale as Locale] || "Call, text, or request a quote from Solufilm window film installation.",
   };
 }
 
@@ -27,10 +32,10 @@ export default async function ContactPage({
   const page = await getContactPage();
   const siteWide = await getSiteWideSettings();
 
-  const heading = page?.heading || "Talk to Solufilm";
+  const heading = page?..[locale as Locale] || "Talk to Solufilm";
   const areas = siteWide?.serviceAreas?.length ? siteWide.serviceAreas : SERVICE_AREAS;
   const introText =
-    page?.introText ||
+    page?..[locale as Locale] ||
     `Serving ${areas.join(", ")}. Call or text us directly, or request a quote and we'll follow up.`;
   const email = siteWide?.quoteEmail || QUOTE_EMAIL;
 

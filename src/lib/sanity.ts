@@ -113,25 +113,25 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 }
 
 export type ServicesPage = {
-  introHeading?: string;
-  introBody?: string;
+  introHeading?: LocaleField;
+  introBody?: LocaleField;
   heroImage?: Image;
-  residentialWindowsTitle?: string;
-  residentialWindowsBody?: string;
-  patioDoorsTitle?: string;
-  patioDoorsBody?: string;
-  commercialStorefrontsTitle?: string;
-  commercialStorefrontsBody?: string;
-  heatReductionTitle?: string;
-  heatReductionBody?: string;
-  uvProtectionTitle?: string;
-  uvProtectionBody?: string;
-  privacyTitle?: string;
-  privacyBody?: string;
-  aestheticsTitle?: string;
-  aestheticsBody?: string;
-  metaTitle?: string;
-  metaDescription?: string;
+  residentialWindowsTitle?: LocaleField;
+  residentialWindowsBody?: LocaleField;
+  patioDoorsTitle?: LocaleField;
+  patioDoorsBody?: LocaleField;
+  commercialStorefrontsTitle?: LocaleField;
+  commercialStorefrontsBody?: LocaleField;
+  heatReductionTitle?: LocaleField;
+  heatReductionBody?: LocaleField;
+  uvProtectionTitle?: LocaleField;
+  uvProtectionBody?: LocaleField;
+  privacyTitle?: LocaleField;
+  privacyBody?: LocaleField;
+  aestheticsTitle?: LocaleField;
+  aestheticsBody?: LocaleField;
+  metaTitle?: LocaleField;
+  metaDescription?: LocaleField;
 };
 
 export async function getServicesPage(): Promise<ServicesPage | null> {
@@ -155,15 +155,15 @@ export type TeamMember = {
 };
 
 export type AboutPage = {
-  heading?: string;
-  bodyText?: string;
+  heading?: LocaleField;
+  bodyText?: LocaleField;
   image?: Image;
-  milestonesHeading?: string;
+  milestonesHeading?: LocaleField;
   milestones?: Milestone[];
-  teamHeading?: string;
+  teamHeading?: LocaleField;
   teamMembers?: TeamMember[];
-  metaTitle?: string;
-  metaDescription?: string;
+  metaTitle?: LocaleField;
+  metaDescription?: LocaleField;
 };
 
 export async function getAboutPage(): Promise<AboutPage | null> {
@@ -175,10 +175,10 @@ export async function getAboutPage(): Promise<AboutPage | null> {
 }
 
 export type ContactPage = {
-  heading?: string;
-  introText?: string;
-  metaTitle?: string;
-  metaDescription?: string;
+  heading?: LocaleField;
+  introText?: LocaleField;
+  metaTitle?: LocaleField;
+  metaDescription?: LocaleField;
 };
 
 export async function getContactPage(): Promise<ContactPage | null> {

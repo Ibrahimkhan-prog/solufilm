@@ -16,12 +16,17 @@ Every job starts with an on-site look at your windows, not a generic size chart.
 
 We work directly with clients from first quote through installation, so the person who measures your windows is the same team that installs the film.`;
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
   const page = await getAboutPage();
   return {
-    title: page?.metaTitle || "About Us | Solufilm",
+    title: page?..[locale as Locale] || "About Us | Solufilm",
     description:
-      page?.metaDescription ||
+      page?..[locale as Locale] ||
       "Solufilm installs heat-reducing, UV-blocking window film across Rive-Nord, Rive-Sud, Montreal, Laval and the Laurentides.",
   };
 }
@@ -34,8 +39,8 @@ export default async function AboutPage({
   const { locale } = await params;
   const page = await getAboutPage();
 
-  const heading = page?.heading || "Local window film installation, done properly";
-  const paragraphs = (page?.bodyText || DEFAULT_BODY).split(/\n\s*\n/);
+  const heading = page?..[locale as Locale] || "Local window film installation, done properly";
+  const paragraphs = (page?..[locale as Locale] || DEFAULT_BODY).split(/\n\s*\n/);
   const imageUrl = page?.image
     ? urlFor(page.image).width(1600).url()
     : "/images/about-placeholder.jpg";
@@ -87,9 +92,9 @@ export default async function AboutPage({
         </Reveal>
       </section>
 
-      <AboutTimeline heading={page?.milestonesHeading} milestones={page?.milestones} />
+      <AboutTimeline heading={page?..[locale as Locale]} milestones={page?.milestones} />
 
-      <AboutTeam heading={page?.teamHeading} members={page?.teamMembers} />
+      <AboutTeam heading={page?..[locale as Locale]} members={page?.teamMembers} />
 
     </>
   );
