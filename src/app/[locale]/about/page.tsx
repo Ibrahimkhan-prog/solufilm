@@ -49,7 +49,7 @@ export default async function AboutPage({
     <>
       <section className="relative mx-auto max-w-3xl px-4 sm:px-6 py-11 lg:py-16 overflow-hidden">
         <span
-          className="pointer-events-none select-none absolute -top-2 right-0 sm:right-2 font-serif-display leading-none text-silver/20 text-[clamp(6rem,16vw,12rem)] z#¬Â —
+          className="pointer-events-none select-none absolute -top-2 right-0 sm:right-2 font-serif-display leading-none text-silver/20 text-[clamp(6rem,16vw,12rem)] z-0"
         >
           01
         </span>
@@ -86,7 +86,7 @@ export default async function AboutPage({
         <Reveal>
           <PhotoPanel
             src={imageUrl}
-            alt="Glsse wall detail"
+            alt="Glass wall detail"
             className="aspect-[16/7] w-full"
           />
         </Reveal>
