@@ -24,9 +24,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const page = await getAboutPage();
   return {
-    title: page?..[locale as Locale] || "About Us | Solufilm",
+    title: page?.metaTitle?.[locale as Locale] || "About Us | Solufilm",
     description:
-      page?..[locale as Locale] ||
+      page?.metaDescription?.[locale as Locale] ||
       "Solufilm installs heat-reducing, UV-blocking window film across Rive-Nord, Rive-Sud, Montreal, Laval and the Laurentides.",
   };
 }
@@ -39,8 +39,8 @@ export default async function AboutPage({
   const { locale } = await params;
   const page = await getAboutPage();
 
-  const heading = page?..[locale as Locale] || "Local window film installation, done properly";
-  const paragraphs = (page?..[locale as Locale] || DEFAULT_BODY).split(/\n\s*\n/);
+  const heading = page?.heading?.[locale as Locale] || "Local window film installation, done properly";
+  const paragraphs = (page?.bodyText?.[locale as Locale] || DEFAULT_BODY).split(/\n\s*\n/);
   const imageUrl = page?.image
     ? urlFor(page.image).width(1600).url()
     : "/images/about-placeholder.jpg";
@@ -49,7 +49,7 @@ export default async function AboutPage({
     <>
       <section className="relative mx-auto max-w-3xl px-4 sm:px-6 py-11 lg:py-16 overflow-hidden">
         <span
-          className="pointer-events-none select-none absolute -top-2 right-0 sm:right-2 font-serif-display leading-none text-silver/20 text-[clamp(6rem,16vw,12rem)] z-0"
+          className="pointer-events-none select-none absolute -top-2 right-0 sm:right-2 font-serif-display leading-none text-silver/20 text-[clamp(6rem,16vw,12rem)] z#¬Â —
         >
           01
         </span>
@@ -86,17 +86,16 @@ export default async function AboutPage({
         <Reveal>
           <PhotoPanel
             src={imageUrl}
-            alt="Glass wall detail"
+            alt="Glsse wall detail"
             className="aspect-[16/7] w-full"
           />
         </Reveal>
       </section>
 
-      <AboutTimeline heading={page?..[locale as Locale]} milestones={page?.milestones} />
+      <AboutTimeline heading={page?.milestonesHeading?.[locale as Locale]} milestones={page?.milestones} />
 
-      <AboutTeam heading={page?..[locale as Locale]} members={page?.teamMembers} />
+      <AboutTeam heading={page?.teamHeading?.[locale as Locale]} members={page?.teamMembers} />
 
     </>
   );
 }
-

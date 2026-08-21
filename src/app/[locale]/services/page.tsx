@@ -16,9 +16,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const page = await getServicesPage();
   return {
-    title: page?..[locale as Locale] || "Services | Solufilm Window Film",
+    title: page?.metaTitle?.[locale as Locale] || "Services | Solufilm Window Film",
     description:
-      page?..[locale as Locale] ||
+      page?.metaDescription?.[locale as Locale] ||
       "Heat-reducing, UV-blocking reflective window film for residential and commercial windows, matched to your window size and exposure.",
   };
 }
@@ -31,9 +31,9 @@ export default async function ServicesPage({
   const { locale } = await params;
   const page = await getServicesPage();
 
-  const introHeading = page?..[locale as Locale] || "Window film, matched to your windows";
+  const introHeading = page?.introHeading?.[locale as Locale] || "Window film, matched to your windows";
   const introBody =
-    page?..[locale as Locale] ||
+    page?.introBody?.[locale as Locale] ||
     "Solufilm film is a reflective film applied directly to your existing glass, like a large laminate. It blocks UV rays and solar radiation while creating one-way visibility, so people outside see a soft, reflective surface while your view out stays completely clear. It comes in different variants for different window sizes and exposures, we measure on site and recommend the right one rather than applying a single film everywhere.";
   const heroImageUrl = page?.heroImage
     ? urlFor(page.heroImage).width(1200).url()
@@ -41,21 +41,21 @@ export default async function ServicesPage({
 
   const TYPES = [
     {
-      title: page?..[locale as Locale] || "Residential windows",
+      title: page?.residentialWindowsTitle?.[locale as Locale] || "Residential windows",
       body:
-        page?..[locale as Locale] ||
+        page?.residentialWindowsBody?.[locale as Locale] ||
         "Standard, bay and sliding windows in living areas, bedrooms and kitchens, where heat and glare affect comfort most.",
     },
     {
-      title: page?..[locale as Locale] || "Patio & balcony doors",
+      title: page?.patioDoorsTitle?.[locale as Locale] || "Patio & balcony doors",
       body:
-        page?..[locale as Locale] ||
+        page?.patioDoorsBody?.[locale as Locale] ||
         "Large-format glass that lets in the most sun and the most heat. Film here has the biggest day-to-day impact.",
     },
     {
-      title: page?..[locale as Locale] || "Commercial storefronts",
+      title: page?.commercialStorefrontsTitle?.[locale as Locale] || "Commercial storefronts",
       body:
-        page?..[locale as Locale] ||
+        page?.commercialStorefrontsBody?.[locale as Locale] ||
         "Street-facing display glass, where heat control and appearance both matter for the business behind it.",
     },
   ];
@@ -63,23 +63,23 @@ export default async function ServicesPage({
   const BENEFITS = [
     {
       icon: Sun,
-      title: page?..[locale as Locale] || "Heat reduction",
-      body: page?..[locale as Locale] || "Less solar heat and radiation through the glass, so rooms stay cooler and air conditioning works less.",
+      title: page?.heatReductionTitle?.[locale as Locale] || "Heat reduction",
+      body: page?.heatReductionBody?.[locale as Locale] || "Less solar heat and radiation through the glass, so rooms stay cooler and air conditioning works less.",
     },
     {
       icon: ShieldCheck,
-      title: page?..[locale as Locale] || "UV protection",
-      body: page?..[locale as Locale] || "Blocks the UV rays that fade flooring, furniture and artwork over time.",
+      title: page?.uvProtectionTitle?.[locale as Locale] || "UV protection",
+      body: page?.uvProtectionBody?.[locale as Locale] || "Blocks the UV rays that fade flooring, furniture and artwork over time.",
     },
     {
       icon: EyeOff,
-      title: page?..[locale as Locale] || "Privacy",
-      body: page?..[locale as Locale] || "A reflective finish that creates one-way visibility, people outside can't see in, while your view out stays completely clear.",
+      title: page?.privacyTitle?.[locale as Locale] || "Privacy",
+      body: page?.privacyBody?.[locale as Locale] || "A reflective finish that creates one-way visibility, people outside can't see in, while your view out stays completely clear.",
     },
     {
       icon: Sparkles,
-      title: page?..[locale as Locale] || "Aesthetics",
-      body: page?..[locale as Locale] || "A clean, consistent tint across every window, applied without altering how they open.",
+      title: page?.aestheticsTitle?.[locale as Locale] || "Aesthetics",
+      body: page?.aestheticsBody?.[locale as Locale] || "A clean, consistent tint across every window, applied without altering how they open.",
     },
   ];
 
