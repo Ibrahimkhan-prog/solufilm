@@ -190,10 +190,10 @@ export async function getContactPage(): Promise<ContactPage | null> {
 }
 
 export type GalleryPage = {
-  heading?: string;
-  introText?: string;
-  metaTitle?: string;
-  metaDescription?: string;
+  heading?: LocaleField;
+  introText?: LocaleField;
+  metaTitle?: LocaleField;
+  metaDescription?: LocaleField;
 };
 
 export async function getGalleryPage(): Promise<GalleryPage | null> {

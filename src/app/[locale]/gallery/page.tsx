@@ -6,14 +6,23 @@ import GalleryTile from "@/components/gallery-tile";
 import Reveal from "@/components/reveal";
 import RatingBadge from "@/components/rating-badge";
 import { getBeforeAfterPairs, getGalleryPage, urlFor } from "@/lib/sanity";
+import type { Locale } from "@/i18n/config";
+import { dictionary } from "@/i18n/dictionary";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
   const page = await getGalleryPage();
   return {
-    title: page?.metaTitle || "Gallery | Solufilm",
-    description: page?.metaDescription || "Before-and-after window film installations and client reviews.",
+    title: page?.metaTitle?.[locale as Locale] || "Gallery | Solufilm",
+    description:
+      page?.metaDescription?.[locale as Locale] ||
+      "Before-and-after window film installations and client reviews.",
   };
 }
 
@@ -30,22 +39,33 @@ const MORE_PHOTOS: { variant: "before" | "after"; aspect: string }[] = [
   { variant: "before", aspect: "aspect-[4/5]" },
 ];
 
-export default async function GalleryPage() {
+export default async function GalleryPage({ params }: Props) {
+  const { locale } = await params;
+  const dict = dictionary[locale as Locale];
   const pairs = await getBeforeAfterPairs();
   const page = await getGalleryPage();
   const hasRealPairs = pairs.length > 0;
 
-  const heading = page?.heading || "Before & after";
+  const heading =
+    page?.heading?.[locale as Locale] ||
+    (locale === "fr" ? "Avant & après" : "Before & after");
   const introText =
-    page?.introText ||
-    "Move your cursor over any pair below to compare. Real installations from Rive-Nord, Rive-Sud, Montreal, Laval and the Laurentides - new pairs are added after every job.";
+    page?.introText?.[locale as Locale] ||
+    (locale === "fr"
+      ? "Passez le curseur sur une paire ci-dessous pour comparer. Installations reelles a Rive-Nord, Rive-Sud, Montreal, Laval et les Laurentides - de nouvelles paires sont ajoutees apres chaque projet."
+      : "Move your cursor over any pair below to compare. Real installations from Rive-Nord, Rive-Sud, Montreal, Laval and the Laurentides - new pairs are added after every job.");
+  const moreHeading = locale === "fr" ? "Autres installations recentes" : "More from recent installations";
+  const moreSub =
+    locale === "fr"
+      ? "Un apercu du travail - mis a jour au fur et a mesure des projets."
+      : "A closer look at the work - updated as new jobs wrap up.";
 
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 lg:py-20">
         <Reveal>
           <p className="text-sm font-medium text-navy-bright tracking-wide uppercase">
-            Gallery
+            {dict.nav.gallery}
           </p>
           <h1 className="mt-3 text-5xl sm:text-6xl font-bold tracking-tight leading-[0.98] text-off-white">
             {heading}
@@ -103,22 +123,20 @@ export default async function GalleryPage() {
                 <div className="card-surface rounded-2xl overflow-hidden">
                   <CompareSlider before={<GlarePanel index={i} />} after={<TintPanel index={i} />} initial={30 + n * 8} />
                 </div>
-</Reveal>
+              </Reveal>
             ))}
           </div>
         )}
-
       </section>
 
-      {/* Looser installation-photo gallery */}
       <section className="border-t border-anthracite-line bg-anthracite-raised">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 lg:py-20">
           <Reveal>
             <h2 className="text-3xl font-bold tracking-tight text-off-white">
-              More from recent installations
+              {moreHeading}
             </h2>
             <p className="mt-2 text-sm text-silver max-w-md">
-              A closer look at the work - updated as new jobs wrap up.
+              {moreSub}
             </p>
           </Reveal>
           <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -135,4 +153,3 @@ export default async function GalleryPage() {
     </>
   );
 }
-
