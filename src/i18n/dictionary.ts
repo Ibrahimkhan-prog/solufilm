@@ -20,6 +20,12 @@ export type Dictionary = {
   text: string;
   quote: string;
   langSwitchLabel: string;
+  home: {
+    seeOurWork: string;
+    whatWeInstall: string;
+    ourServicesHeading: string;
+    ourServicesBody: string;
+  };
   footer: {
     serviceAreas: string;
     contact: string;
@@ -50,6 +56,13 @@ export const dictionary: Record<Locale, Dictionary> = {
     text: "Texto",
     quote: "Demander une soumission",
     langSwitchLabel: "EN",
+    home: {
+      seeOurWork: "Voir nos réalisations",
+      whatWeInstall: "Ce que nous installons",
+      ourServicesHeading: "Nos services",
+      ourServicesBody:
+        "Solufilm offre des types de film adaptés à l'usage réel de chaque espace, des maisons unifamiliales aux vitrines commerciales donnant sur la rue.",
+    },
     footer: {
       serviceAreas: "Zones desservies",
       contact: "Contact",
@@ -79,6 +92,13 @@ export const dictionary: Record<Locale, Dictionary> = {
     text: "Text",
     quote: "Request a Quote",
     langSwitchLabel: "FR",
+    home: {
+      seeOurWork: "See our work",
+      whatWeInstall: "What we install",
+      ourServicesHeading: "Our services",
+      ourServicesBody:
+        "Solufilm offers film types tailored to how a space is actually used, from single-family homes to street-facing commercial glass.",
+    },
     footer: {
       serviceAreas: "Service areas",
       contact: "Contact",

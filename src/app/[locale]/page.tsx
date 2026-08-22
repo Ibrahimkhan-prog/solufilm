@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -141,7 +141,7 @@ export default async function Home({
                   href={`/${locale}/gallery`}
                   className="inline-flex items-center gap-1.5 min-h-11 text-sm text-silver hover:text-off-white transition-colors"
                 >
-                  See our work
+                  {dict.home.seeOurWork}
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden />
                 </Link>
               </div>
@@ -220,15 +220,13 @@ export default async function Home({
           <Reveal>
             <div className="max-w-2xl mx-auto text-center">
               <p className="text-xs font-medium text-navy-bright tracking-[0.15em] uppercase">
-                What we install
+                {dict.home.whatWeInstall}
               </p>
               <h2 className="font-serif-display mt-3 text-4xl sm:text-5xl text-off-white">
-                Our services
+                {dict.home.ourServicesHeading}
               </h2>
               <p className="mt-4 text-sm text-silver leading-relaxed">
-                Solufilm offers film types tailored to how a space is
-                actually used, from single-family homes to street-facing
-                commercial glass.
+                {dict.home.ourServicesBody}
               </p>
             </div>
           </Reveal>
