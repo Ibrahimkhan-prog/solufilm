@@ -207,7 +207,7 @@ export default async function Home({
               href={`/${locale}/gallery`}
               className="mt-8 inline-flex items-center gap-2 min-h-11 rounded bg-off-white px-6 py-3 text-sm font-semibold text-anthracite hover:bg-off-white/90 transition-colors"
             >
-              View gallery
+              {dict.home.viewGallery}
               <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
             </Link>
           </Reveal>
