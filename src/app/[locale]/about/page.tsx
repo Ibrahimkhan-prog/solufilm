@@ -6,6 +6,7 @@ import StatsRow from "@/components/stats-row";
 import PhotoPanel from "@/components/photo-panel";
 import AboutTimeline from "@/components/about-timeline";
 import AboutTeam from "@/components/about-team";
+import TestimonialCarousel from "@/components/testimonial-carousel";
 import { getAboutPage, urlFor } from "@/lib/sanity";
 import { dictionary } from "@/i18n/dictionary";
 
@@ -110,6 +111,18 @@ export default async function AboutPage({
 
       <AboutTeam heading={page?.teamHeading?.[locale as Locale]} members={localizedTeamMembers} />
 
+      <section className="border-t border-anthracite-line bg-anthracite-raised">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 lg:py-16">
+          <Reveal>
+            <h2 className="text-3xl font-bold tracking-tight text-off-white">
+              {locale === "fr" ? "Ce que disent nos clients" : "What clients say"}
+            </h2>
+          </Reveal>
+          <div className="mt-8">
+            <TestimonialCarousel />
+          </div>
+        </div>
+      </section>
     </>
   );
 }
