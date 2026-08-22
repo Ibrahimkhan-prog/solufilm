@@ -144,13 +144,13 @@ export async function getServicesPage(): Promise<ServicesPage | null> {
 
 export type Milestone = {
   year?: string;
-  title?: string;
-  description?: string;
+  title?: LocaleField;
+  description?: LocaleField;
 };
 
 export type TeamMember = {
   name?: string;
-  role?: string;
+  role?: LocaleField;
   photo?: Image;
 };
 

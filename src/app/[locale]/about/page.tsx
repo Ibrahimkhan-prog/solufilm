@@ -7,6 +7,7 @@ import PhotoPanel from "@/components/photo-panel";
 import AboutTimeline from "@/components/about-timeline";
 import AboutTeam from "@/components/about-team";
 import { getAboutPage, urlFor } from "@/lib/sanity";
+import { dictionary } from "@/i18n/dictionary";
 
 export const revalidate = 60;
 
@@ -37,6 +38,7 @@ export default async function AboutPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const dict = dictionary[locale as Locale];
   const page = await getAboutPage();
 
   const heading = page?.heading?.[locale as Locale] || "Local window film installation, done properly";
@@ -44,6 +46,18 @@ export default async function AboutPage({
   const imageUrl = page?.image
     ? urlFor(page.image).width(1600).url()
     : "/images/about-placeholder.jpg";
+
+  const localizedMilestones = page?.milestones?.map((m) => ({
+    year: m.year,
+    title: m.title?.[locale as Locale],
+    description: m.description?.[locale as Locale],
+  }));
+
+  const localizedTeamMembers = page?.teamMembers?.map((t) => ({
+    name: t.name,
+    role: t.role?.[locale as Locale],
+    photo: t.photo,
+  }));
 
   return (
     <>
@@ -56,7 +70,7 @@ export default async function AboutPage({
 
         <Reveal>
           <p className="relative z-10 text-sm font-medium text-navy-bright tracking-wide uppercase">
-            About Solufilm
+            {dict.about.eyebrow}
           </p>
           <h1 className="relative z-10 mt-3 text-5xl sm:text-6xl font-bold tracking-tight leading-[0.98] text-off-white">
             {heading}
@@ -69,7 +83,7 @@ export default async function AboutPage({
         </Reveal>
 
         <Reveal delay={100}>
-          <StatsRow className="relative z-10 mt-8" />
+          <StatsRow className="relative z-10 mt-8" dict={dict} />
         </Reveal>
 
         <Reveal delay={150}>
@@ -92,9 +106,9 @@ export default async function AboutPage({
         </Reveal>
       </section>
 
-      <AboutTimeline heading={page?.milestonesHeading?.[locale as Locale]} milestones={page?.milestones} />
+      <AboutTimeline heading={page?.milestonesHeading?.[locale as Locale]} milestones={localizedMilestones} />
 
-      <AboutTeam heading={page?.teamHeading?.[locale as Locale]} members={page?.teamMembers} />
+      <AboutTeam heading={page?.teamHeading?.[locale as Locale]} members={localizedTeamMembers} />
 
     </>
   );

@@ -27,6 +27,12 @@ export type Dictionary = {
     ourServicesBody: string;
     viewGallery: string;
   };
+  about: {
+    eyebrow: string;
+    regionsServed: string;
+    satisfactionGoal: string;
+    yearWarranty: string;
+  };
   footer: {
     serviceAreas: string;
     contact: string;
@@ -65,6 +71,12 @@ export const dictionary: Record<Locale, Dictionary> = {
         "Solufilm offre des types de film adaptés à l'usage réel de chaque espace, des maisons unifamiliales aux vitrines commerciales donnant sur la rue.",
       viewGallery: "Voir la galerie",
     },
+    about: {
+      eyebrow: "À propos de Solufilm",
+      regionsServed: "Régions desservies",
+      satisfactionGoal: "Objectif de satisfaction",
+      yearWarranty: "Ans de garantie*",
+    },
     footer: {
       serviceAreas: "Zones desservies",
       contact: "Contact",
@@ -101,6 +113,12 @@ export const dictionary: Record<Locale, Dictionary> = {
       ourServicesBody:
         "Solufilm offers film types tailored to how a space is actually used, from single-family homes to street-facing commercial glass.",
       viewGallery: "View gallery",
+    },
+    about: {
+      eyebrow: "About Solufilm",
+      regionsServed: "Regions served",
+      satisfactionGoal: "Satisfaction goal",
+      yearWarranty: "Year warranty*",
     },
     footer: {
       serviceAreas: "Service areas",

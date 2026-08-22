@@ -32,11 +32,11 @@ export default defineType({
           name: "milestone",
           fields: [
             defineField({ name: "year", title: "Year", type: "string", description: "e.g. 2022" }),
-            defineField({ name: "title", title: "Title", type: "string" }),
-            defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
+            defineField({ name: "title", title: "Title", type: "localeString" }),
+            defineField({ name: "description", title: "Description", type: "localeText" }),
           ],
           preview: {
-            select: { title: "title", subtitle: "year" },
+            select: { title: "title.en", subtitle: "year" },
           },
         }),
       ],
@@ -59,11 +59,11 @@ export default defineType({
           name: "teamMember",
           fields: [
             defineField({ name: "name", title: "Name", type: "string" }),
-            defineField({ name: "role", title: "Role", type: "string" }),
+            defineField({ name: "role", title: "Role", type: "localeString" }),
             defineField({ name: "photo", title: "Photo", type: "image", options: { hotspot: true } }),
           ],
           preview: {
-            select: { title: "name", subtitle: "role", media: "photo" },
+            select: { title: "name", subtitle: "role.en", media: "photo" },
           },
         }),
       ],
