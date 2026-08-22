@@ -2,31 +2,47 @@ import type { Metadata } from "next";
 import { PortableText } from "@portabletext/react";
 import Reveal from "@/components/reveal";
 import { getBlogPosts, getBlogPage } from "@/lib/sanity";
+import type { Locale } from "@/i18n/config";
+import { dictionary } from "@/i18n/dictionary";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
   const page = await getBlogPage();
   return {
-    title: page?.metaTitle || "Blog | Solufilm",
-    description: page?.metaDescription || "Window film tips, guides and updates from Solufilm.",
+    title: page?.metaTitle?.[locale as Locale] || "Blog | Solufilm",
+    description:
+      page?.metaDescription?.[locale as Locale] ||
+      "Window film tips, guides and updates from Solufilm.",
   };
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ params }: Props) {
+  const { locale } = await params;
+  const dict = dictionary[locale as Locale];
   const posts = await getBlogPosts();
   const page = await getBlogPage();
 
-  const emptyHeading = page?.emptyStateHeading || "First posts coming soon";
+  const emptyHeading =
+    page?.emptyStateHeading?.[locale as Locale] ||
+    (locale === "fr" ? "Premiers articles a venir" : "First posts coming soon");
   const emptyBody =
-    page?.emptyStateBody ||
-    "We're preparing our first articles on window film, heat and UV protection, and what to expect from an installation. Check back soon.";
+    page?.emptyStateBody?.[locale as Locale] ||
+    (locale === "fr"
+      ? "Nous preparons nos premiers articles sur le film pour fenetres, la protection contre la chaleur et les UV, et ce a quoi s'attendre lors d'une installation. Revenez bientot."
+      : "We're preparing our first articles on window film, heat and UV protection, and what to expect from an installation. Check back soon.");
+  const fromBlog = locale === "fr" ? "Depuis le blogue" : "From the blog";
 
   return (
     <section className="mx-auto max-w-3xl px-4 sm:px-6 py-14 lg:py-20">
       <Reveal>
         <p className="text-sm font-medium text-navy-bright tracking-wide uppercase">
-          Blog
+          {dict.nav.blog}
         </p>
         {posts.length === 0 ? (
           <>
@@ -39,7 +55,7 @@ export default async function BlogPage() {
           </>
         ) : (
           <h1 className="mt-3 text-5xl sm:text-6xl font-bold tracking-tight leading-[0.98] text-off-white">
-            From the blog
+            {fromBlog}
           </h1>
         )}
       </Reveal>
@@ -50,11 +66,10 @@ export default async function BlogPage() {
             <Reveal key={post._id} delay={i * 80}>
               <article className="card-surface rounded-2xl border border-anthracite-line bg-anthracite-raised p-6">
                 <p className="text-xs text-silver/70">
-                  {new Date(post.publishedDate).toLocaleDateString("en-CA", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {new Date(post.publishedDate).toLocaleDateString(
+                    locale === "fr" ? "fr-CA" : "en-CA",
+                    { year: "numeric", month: "long", day: "numeric" }
+                  )}
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold text-off-white">
                   {post.title}

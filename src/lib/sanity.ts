@@ -205,10 +205,10 @@ export async function getGalleryPage(): Promise<GalleryPage | null> {
 }
 
 export type BlogPage = {
-  emptyStateHeading?: string;
-  emptyStateBody?: string;
-  metaTitle?: string;
-  metaDescription?: string;
+  emptyStateHeading?: LocaleField;
+  emptyStateBody?: LocaleField;
+  metaTitle?: LocaleField;
+  metaDescription?: LocaleField;
 };
 
 export async function getBlogPage(): Promise<BlogPage | null> {
