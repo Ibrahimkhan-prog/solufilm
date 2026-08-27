@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Sun, ShieldCheck, EyeOff, Sparkles } from "lucide-react";
 import { QuoteButton } from "@/components/contact-buttons";
 import type { Locale } from "@/i18n/config";
+import { dictionary } from "@/i18n/dictionary";
 import Reveal from "@/components/reveal";
 import PhotoPanel from "@/components/photo-panel";
 import { getServicesPage, urlFor } from "@/lib/sanity";
@@ -30,6 +31,7 @@ export default async function ServicesPage({
 }) {
   const { locale } = await params;
   const page = await getServicesPage();
+  const dict = dictionary[locale as Locale];
 
   const introHeading = page?.introHeading?.[locale as Locale] || "Window film, matched to your windows";
   const introBody =
@@ -130,7 +132,7 @@ export default async function ServicesPage({
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-11 lg:py-13">
         <Reveal>
-          <h2 className="text-2xl font-semibold text-off-white">What the film does</h2>
+          <h2 className="text-2xl font-semibold text-off-white">{locale === "fr" ? "Ce que fait le film" : "What the film does"}</h2>
         </Reveal>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map(({ icon: Icon, title, body }, i) => (
@@ -146,7 +148,7 @@ export default async function ServicesPage({
           ))}
         </div>
         <div className="mt-10">
-          <QuoteButton locale={locale as Locale} />
+          <QuoteButton locale={locale as Locale} dict={dict} />
         </div>
       </section>
     </>
