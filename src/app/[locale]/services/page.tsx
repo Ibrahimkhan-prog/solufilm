@@ -74,7 +74,7 @@ export default async function ServicesPage({
     {
       icon: EyeOff,
       title: page?.privacyTitle?.[locale as Locale] || "Privacy",
-      body: page?.privacyBody?.[locale as Locale] || "A reflective finish that creates one-way visibility, people outside can't see in, while your view out stays completely clear.",
+      body: page?.privacyBody?.[locale as Locale] || "A reflective finish that creates one-way visibility, under typical daylight conditions it's difficult for people outside to see in, while your view out stays clear.",
     },
     {
       icon: Sparkles,

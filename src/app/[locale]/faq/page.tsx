@@ -33,7 +33,7 @@ const FALLBACK_FAQS = [
   {
     _id: "fallback-5",
     question: "How does the film protect privacy?",
-    answer: "The film is reflective, which creates one-way visibility: people outside cannot see into your home, while your view out stays completely clear from the inside.",
+    answer: "The film is reflective, which creates one-way visibility: under typical daylight conditions, people outside have difficulty seeing into your home, while your view out stays clear from the inside.",
   },
   {
     _id: "fallback-6",
