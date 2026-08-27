@@ -114,7 +114,7 @@ export default async function ServicesPage({
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-11 lg:py-13">
           <Reveal>
             <h2 className="text-2xl font-semibold text-off-white">
-              Where we install
+              {locale === "fr" ? "Où nous installons" : "Where we install"}
             </h2>
           </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
