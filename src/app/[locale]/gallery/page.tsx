@@ -4,7 +4,6 @@ import CompareSlider from "@/components/compare-slider";
 import { GlarePanel, TintPanel } from "@/components/glare-tint-panels";
 import GalleryTile from "@/components/gallery-tile";
 import Reveal from "@/components/reveal";
-import RatingBadge from "@/components/rating-badge";
 import { getBeforeAfterPairs, getGalleryPage, urlFor } from "@/lib/sanity";
 import type { Locale } from "@/i18n/config";
 import { dictionary } from "@/i18n/dictionary";
@@ -73,7 +72,6 @@ export default async function GalleryPage({ params }: Props) {
           <p className="mt-3 text-sm text-silver leading-relaxed max-w-xl">
             {introText}
           </p>
-          <RatingBadge className="mt-5" />
         </Reveal>
 
         {hasRealPairs ? (

@@ -1,11 +1,10 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { QuoteButton, CallButton, TextButton } from "@/components/contact-buttons";
 import TrustBar from "@/components/trust-bar";
 import Reveal from "@/components/reveal";
-import RatingBadge from "@/components/rating-badge";
 import { getSiteSettings, getSiteWideSettings, urlFor } from "@/lib/sanity";
 import type { Locale } from "@/i18n/config";
 import { dictionary } from "@/i18n/dictionary";
@@ -128,10 +127,6 @@ export default async function Home({
               <p className="mt-5 max-w-md text-sm text-silver leading-relaxed">
                 {heroSubheadline}
               </p>
-
-              <div className="mt-6">
-                <RatingBadge />
-              </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <QuoteButton locale={locale as Locale} dict={dict} />
